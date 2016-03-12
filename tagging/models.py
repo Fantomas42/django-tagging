@@ -123,7 +123,7 @@ class TagManager(models.Manager):
                        params)
         tags = []
         for row in cursor.fetchall():
-            t = self.model(*row[:2])
+            t = self.model(pk=row[0], name=row[1])
             if counts:
                 t.count = row[2]
             tags.append(t)
