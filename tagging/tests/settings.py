@@ -37,3 +37,14 @@ INSTALLED_APPS = [
     'tagging',
     'tagging.tests',
 ]
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'OPTIONS': {
+            'loaders': [
+                'tagging.tests.utils.VoidLoader',
+            ],
+        },
+    },
+]
