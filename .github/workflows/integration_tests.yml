@@ -30,6 +30,11 @@ jobs:
       - name: Build library
         run: buildout
 
+      - name: Run MySQL tests
+        run: bin/test-and-cover
+        env:
+          DATABASE_ENGINE: mysql
+
       - name: Run Postgresql tests
         run: bin/test-and-cover
         env:
